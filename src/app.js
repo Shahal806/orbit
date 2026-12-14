@@ -24,11 +24,11 @@ function draw(){
  let svg=''
  for(let i=-30;i<30;i++){
  const major=(year+i)%5===0
- svg+='<g '+angle(i)+'><path stroke="'+(i?'#c6c6bc':'#ff5824')+'" stroke-width="'+(major?2:1)+'" d="M0 -190v'+(major?17:8)+'"/>'
- if(major)svg+='<text y="-151" text-anchor="middle" font-family="monospace" font-size="14" fill="'+(i?'#dddcd2':'#ff8756')+'">'+(year+i)+'</text>'
+ svg+='<g '+angle(i)+'><path stroke="'+(i?'#c6c6bc':'var(--orange)')+'" stroke-width="'+(major?2:1)+'" d="M0 -190v'+(major?17:8)+'"/>'
+ if(major)svg+='<text y="-151" text-anchor="middle" font-family="monospace" font-size="14" fill="'+(i?'#dddcd2':'var(--lightAccent)')+'">'+(year+i)+'</text>'
  svg+='</g>'
  }
- $('scale').innerHTML=svg+'<path fill="#ff5824" d="M-6 -196H6L0 -181Z"/>'
+ $('scale').innerHTML=svg+'<path fill="var(--orange)" d="M-6 -196H6L0 -181Z"/>'
 }
 function render(){
  $('yr').value=year

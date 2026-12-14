@@ -5,8 +5,11 @@
 <title>Orbit — Perpetual calculator</title>
 <style>/*CSS*/</style>
 <main>
-<header><b><svg width="41" height="41" viewBox="-20 -20 40 40" aria-hidden="true"><circle r="16" fill="none" stroke="currentColor" stroke-width="5"/><ellipse rx="22" ry="7" transform="rotate(-42)" stroke="#ff5421" stroke-width="3" fill="none"/></svg>Orbit</b>
-<button hidden id="pin" aria-pressed="false">Pin on top</button><button id="float">Compact window</button></header>
+<header><b><svg width="41" height="41" viewBox="-20 -20 40 40" aria-hidden="true"><circle r="16" fill="none" stroke="currentColor" stroke-width="5"/><ellipse rx="22" ry="7" transform="rotate(-42)" stroke="var(--orange)" stroke-width="3" fill="none"/></svg>Orbit</b>
+<div class="row">
+<input type="color" aria-label="Accent color" title="Accent color" id="tint" value="#ff5824">
+<button id="theme" aria-label="Toggle dark mode" title="Light / dark" aria-pressed="false">◐</button>
+<button hidden id="pin" aria-pressed="false">Pin on top</button></div></header>
 <nav aria-label="Tools"><button>Calendar</button><button>Calculator</button><button>Scientific</button><button>Units</button><button>Time</button><button>Formulas</button><button>History</button><button>Notes</button></nav>
 <section id="cal">
 <div class="machine">

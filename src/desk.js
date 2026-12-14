@@ -1,6 +1,4 @@
 const desktop=location.hash==='#desktop'
-$('float').hidden=desktop||location.hash==='#compact'
-$('float').onclick=()=>window.open(location.pathname+'#compact','orbitCompact','popup,width=450,height=780,resizable=yes')
 $('pin').hidden=!desktop
 $('pin').onclick=()=>{location.hash='togglePin'}
 function stored(key){
@@ -128,7 +126,7 @@ function plot(){
  const ys=points.map(r=>r[1]),lo=Math.min(...ys),hi=Math.max(...ys)
  const start=Date.parse(points[0][0]),span=Date.parse(last[0])-start
  const path=points.map(([d,v])=>[6+348*(Date.parse(d)-start)/(span||1),hi===lo?55:103-96*(v-lo)/(hi-lo)].join(',')).join(' ')
- $('chart').innerHTML='<polyline points="'+path+'" fill="none" stroke="#ff8651" stroke-width="2"/><circle cx="'+(span?354:6)+'" cy="'+path.split(',').at(-1)+'" r="3" fill="white"/>'
+ $('chart').innerHTML='<polyline points="'+path+'" fill="none" stroke="var(--lightAccent)" stroke-width="2"/><circle cx="'+(span?354:6)+'" cy="'+path.split(',').at(-1)+'" r="3" fill="white"/>'
 }
 $('addSeries').onclick=()=>{$('source').hidden=false;$('plot').hidden=true}
 $('cancelSeries').onclick=()=>displaySeries(ticker.selectedIndex)
@@ -191,3 +189,19 @@ $('dateNote').onclick=()=>{
 }
 tabs[0].addEventListener('click',window.markNotes)
 window.markNotes()
+function appearance(){
+ const color=$('tint').value
+ const root=document.documentElement
+ root.style.setProperty('--orange',color)
+ const channels=color.slice(1).match(/../g).map(v=>parseInt(v,16)/255)
+ const [r,g,b]=channels.map(x=>x<=0.04045?x/12.92:((x+0.055)/1.055)**2.4)
+ root.style.setProperty('--contrast',.2126*r+.7152*g+.0722*b>.179?'#101010':'white')
+ $('theme').setAttribute('aria-pressed',root.classList.contains('dark'))
+ try{localStorage.setItem('orbit.appearance',JSON.stringify({color,dark:root.classList.contains('dark')}))}catch{}
+}
+const preferences=stored('appearance')
+if(preferences.color)$('tint').value=preferences.color
+document.documentElement.classList.toggle('dark',!!preferences.dark)
+$('theme').onclick=()=>{document.documentElement.classList.toggle('dark');appearance()}
+$('tint').oninput=appearance
+appearance()

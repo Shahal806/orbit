@@ -28,6 +28,8 @@ QLocalServer.removeServer(address)
 if not server.listen(address):
     sys.exit(server.errorString())
 view=QWebEngineView()
+controls=Qt.WindowMinMaxButtonsHint | Qt.WindowCloseButtonHint | Qt.WindowSystemMenuHint
+view.setWindowFlags(Qt.Window | Qt.WindowTitleHint | controls)
 view.setWindowTitle('Orbit')
 view.resize(450,min(790,app.primaryScreen().availableGeometry().height()-60))
 view.setMinimumSize(340,420)
@@ -73,7 +75,7 @@ if '--smoke' in sys.argv:
     def check(ok):
         def result(value):
             print('Desktop check',value,view.size(),flush=True)
-            app.exit(0 if ok and value and view.windowFlags() & Qt.WindowStaysOnTopHint else 1)
+            app.exit(0 if ok and value and (view.windowFlags() & controls)==controls and view.windowFlags() & Qt.WindowStaysOnTopHint else 1)
         view.page().runJavaScript("document.getElementById('pin').click()")
         QTimer.singleShot(700,lambda:view.page().runJavaScript("document.getElementById('pin').getAttribute('aria-pressed')==='true' && !!document.getElementById('weekday').textContent",result))
     view.loadFinished.connect(check)

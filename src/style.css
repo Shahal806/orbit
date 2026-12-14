@@ -74,3 +74,20 @@ footer{padding:9px}
 .dial:active #scale{filter:brightness(1.25)}
 @media(hover:hover){.dial:hover #scale{filter:brightness(1.15)}}
 @media(max-width:760px){.machine{padding-bottom:15px}}
+:root{--lightAccent:color-mix(in srgb,var(--orange) 65%,white)}
+#tint{width:32px;height:32px;padding:0;border:0;background:none;cursor:pointer}
+#tint::-webkit-color-swatch-wrapper{padding:2px}
+#tint::-webkit-color-swatch{border:1px solid #8888;border-radius:50%}
+#theme{font-size:21px;line-height:1;padding:7px 9px}
+#yr{color:var(--lightAccent)}
+#pin[aria-pressed=true],#days button[aria-pressed=true],.accent{background:var(--orange);color:var(--contrast)}
+#days button.marked::after{background:var(--orange)}
+#days button.marked[aria-pressed=true]::after{background:var(--contrast)}
+.dark{--ink:#f1f1eb;--paper:#252725;--line:#484b48;color-scheme:dark}
+.dark body,.dark .machine,.dark main{background:#191b19;box-shadow:none;border-color:#444}
+.dark input:not(#yr):not(#tint),.dark select,.dark .op{background:#343734;color:#eee}
+.dark label,.dark p,.dark #days small,.dark .legend{color:#c5c8c3}
+.dark button{box-shadow:none}
+.dark nav .on{background:#373a36;box-shadow:inset 0 -4px var(--orange)}
+.dark #days button:nth-child(7n):not([aria-pressed=true]),.dark #days button:nth-child(7n - 1):not([aria-pressed=true]){color:var(--lightAccent)}
+@media(max-width:380px){header{padding:8px}header b{font-size:21px;gap:3px}#pin{padding:9px 6px}}
