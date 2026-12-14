@@ -1,5 +1,5 @@
 *{box-sizing:border-box}
-:root{--ink:#212321;--paper:#f6f4eb;--orange:#ff5824;--line:#c3c2b9}
+:root{--ink:#212321;--paper:#f6f4eb;--orange:#f56a32;--line:#c3c2b9}
 body{margin:0;background:#cbc9c0;color:var(--ink);font:16px Arial,sans-serif}
 main{width:min(980px,96%);margin:5vh auto;background:#e9e7dd;border-radius:22px;border:1px solid #aba99e;box-shadow:inset 0 2px white,0 4px #a2a196,0 22px 40px #37342730;overflow:hidden}
 header,footer,nav,.row,.compare,b{display:flex;align-items:center;gap:10px}
@@ -91,3 +91,11 @@ footer{padding:9px}
 .dark nav .on{background:#373a36;box-shadow:inset 0 -4px var(--orange)}
 .dark #days button:nth-child(7n):not([aria-pressed=true]),.dark #days button:nth-child(7n - 1):not([aria-pressed=true]){color:var(--lightAccent)}
 @media(max-width:380px){header{padding:8px}header b{font-size:21px;gap:3px}#pin{padding:9px 6px}}
+#swatch{width:28px;height:28px;padding:0;border-radius:50%;border:1px solid #8888;background:var(--orange);box-shadow:0 0 0 2px var(--paper),0 0 0 3px #8888}
+#palette{margin:0;inset:auto;width:270px;padding:14px;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 25px #0003}
+#palette button{flex:1;white-space:nowrap}
+#palette #tint{width:44px;height:44px;flex:none}
+#hexCode{width:112px;font:17px monospace;text-transform:uppercase}
+#colorError:not(:empty){margin-top:12px;font-size:14px}
+#days button[aria-pressed=true],.accent,#pin[aria-pressed=true]{color:var(--contrast)}
+#days button[aria-pressed=true],#swatch,.accent{outline:1px solid var(--ink)}

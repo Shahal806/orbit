@@ -191,11 +191,12 @@ tabs[0].addEventListener('click',window.markNotes)
 window.markNotes()
 function appearance(){
  const color=$('tint').value
+ document.getElementById("hexCode").value=color.toUpperCase()
  const root=document.documentElement
  root.style.setProperty('--orange',color)
  const channels=color.slice(1).match(/../g).map(v=>parseInt(v,16)/255)
  const [r,g,b]=channels.map(x=>x<=0.04045?x/12.92:((x+0.055)/1.055)**2.4)
- root.style.setProperty('--contrast',.2126*r+.7152*g+.0722*b>.179?'#101010':'white')
+ root.style.setProperty('--contrast',.2126*r+.7152*g+.0722*b>.179?'#000000':'white')
  $('theme').setAttribute('aria-pressed',root.classList.contains('dark'))
  try{localStorage.setItem('orbit.appearance',JSON.stringify({color,dark:root.classList.contains('dark')}))}catch{}
 }
@@ -205,3 +206,36 @@ document.documentElement.classList.toggle('dark',!!preferences.dark)
 $('theme').onclick=()=>{document.documentElement.classList.toggle('dark');appearance()}
 $('tint').oninput=appearance
 appearance()
+const palette=$('palette')
+function positionPalette(){
+ const rect=$('swatch').getBoundingClientRect()
+ palette.style.left=Math.max(4,Math.min(innerWidth-274,rect.right-135))+'px'
+ palette.style.top=Math.max(4,rect.bottom+10)+'px'
+}
+palette.addEventListener('beforetoggle',positionPalette)
+window.addEventListener('resize',positionPalette)
+function applyAccent(value){
+ if(typeof value!=='string'||!/^#[0-9a-f]{6}$/i.test(value)){
+  $('colorError').textContent='Expected #RRGGBB.'
+  return
+ }
+ $('colorError').textContent=''
+ $('tint').value=value
+ appearance()
+}
+$('resetTint').onclick=()=>applyAccent($('tint').defaultValue)
+$('hexCode').onchange=e=>applyAccent(e.target.value)
+$('hexCode').onkeydown=e=>{if(e.key==='Enter')e.target.blur()}
+$('writeTint').onclick=()=>download('Orbit-palette.json',JSON.stringify({version:1,accent:$('tint').value.toUpperCase()},null,2))
+$('readTint').onclick=()=>$('tintFile').click()
+$('tintFile').onchange=async e=>{
+ const file=e.target.files[0]
+ if(!file)return
+ try{
+  if(file.size>4096)throw Error()
+  const data=JSON.parse(await file.text())
+  if(data.version!==1)throw Error()
+  applyAccent(data.accent)
+ }catch{$('colorError').textContent='Invalid palette file.'}
+ e.target.value=''
+}

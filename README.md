@@ -21,3 +21,5 @@ With Python 3.12 in a virtual environment on the target system, run
 The distributable folder is dist/Orbit. Run the executable with --smoke for a startup and pin check. The workflow in .github/workflows builds each OS independently. The optional Linux UI test requires Playwright, Chromium and the generated page served on loopback port 3000.
 
 Orbit source is licensed under 0BSD. Third-party libraries retain their respective licenses. Qt and PySide6 are dynamically linked. See https://www.qt.io/licensing/open-source-lgpl-obligations for redistribution obligations.
+
+Choose the header swatch to open the picker or enter a hex value. Import and export use the format in palette.json. Reset restores the original accent. The accent is independent of the calendar and light/dark preference.
