@@ -1,0 +1,35 @@
+name: Desktop
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  package:
+    strategy:
+      matrix:
+        os: [ubuntu-24.04, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y libxcb-cursor0 libegl1 libnss3 libxkbcommon-x11-0 libasound2t64
+      - run: python -m pip install -r requirements.txt pyinstaller==6.22.3
+      - run: python build.py
+      - run: python -m PyInstaller --windowed --name Orbit --add-data "index.html:." orbit.py
+      - if: runner.os == 'Linux'
+        run: |
+          QT_QPA_PLATFORM=offscreen dist/Orbit/Orbit --smoke
+          tar -C dist -czf Orbit-Linux.tar.gz Orbit
+      - if: runner.os == 'Windows'
+        run: |
+          $env:QT_QPA_PLATFORM = "offscreen"
+          $app = Start-Process dist/Orbit/Orbit.exe -ArgumentList "--smoke" -Wait -PassThru
+          if ($app.ExitCode -ne 0) { throw "Orbit failed startup" }
+          Compress-Archive dist/Orbit Orbit-Windows.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Orbit-${{ runner.os }}
+          path: Orbit-*.*
+          if-no-files-found: error

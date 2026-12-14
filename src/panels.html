@@ -1,0 +1,31 @@
+<section id=math hidden><article><input id=expr placeholder=0 aria-label="Expression" autocomplete=off><div id=keys class=grid></div><output id=historyLog aria-live=polite></output></article></section>
+<section id=units hidden><article><h2>Convert units</h2><select id=category aria-label=Category></select><label>Amount<input id=amount type=number value=1></label><div class=row><label>From<select id=src></select></label><label>To<select id=dst></select></label></div><button id=swap>⇄ Swap</button><output id=result></output></article></section>
+<section id=clock hidden><article><h2>Elapsed time</h2><div class=row><label>Start<input id=startTime type=time value=22:30></label><label>End<input id=endTime type=time value=06:15></label></div><output id=elapsed></output><hr><small>An earlier end time means the next day.</small></article></section>
+<section id="markets" hidden><article>
+<div class="row"><select id="ticker" aria-label="Data series"></select><button id="addSeries">+ Add</button></div>
+<form id="source">
+<label>Series name<input id="seriesName" maxlength="50" required></label>
+<label>Unit<input id="unit" maxlength="16" placeholder="Optional"></label>
+<label>CSV file<input type="file" id="csv" accept=".csv,text/csv"></label>
+<label>Or public HTTPS CSV address<input type="url" id="feed" placeholder="https://…"></label>
+<p>One date,value pair per line, for example 2020-07-27,42.5. A linked feed must allow browser access. It refreshes every five minutes while History is open.</p>
+<button class="accent">Add series</button> <button type="button" id="cancelSeries">Cancel</button>
+</form>
+<p id="warning" role="status"></p>
+<div id="plot">
+<output id="quote"></output><p id="asof"></p>
+<svg id="chart" viewBox="0 0 360 110" role="img" aria-label="Value history for comparison period"></svg>
+<div id="ranges" class="row"><button>1M</button><button>1Y</button><button>5Y</button><button>10Y</button></div>
+<label>Compare value on or before<input type="date" id="since"></label>
+<output id="change"></output><p id="details"></p>
+<button id="clip">Add comparison to Notes</button>
+<p>Latest available observation. Missing dates use the preceding record.</p><button id="forget">Remove series</button></div>
+</article></section>
+<section id="notes" hidden><article>
+<div class="row"><input type="search" id="find" aria-label="Search notes" placeholder="Search notes"><button id="newNote">+ New</button></div>
+<select id="notelist" aria-label="Open note"></select>
+<textarea id="paper" aria-label="Note" placeholder="Title on the first line&#10;Start writing…"></textarea>
+<p id="saved" role="status"></p>
+<div class="row"><button id="backup">Export all</button><button id="restore">Import</button><button id="trash">Delete</button></div>
+<input hidden id="notefile" type="file" accept=".txt,.json">
+</article></section>
