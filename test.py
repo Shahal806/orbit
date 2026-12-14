@@ -1,49 +1,51 @@
+from pathlib import Path
 from playwright.sync_api import sync_playwright
 with sync_playwright() as p:
  b=p.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox'])
  a=b.new_page(viewport={'width':1200,'height':870})
  a.set_default_timeout(2500)
  a.on('pageerror',lambda e:print(e))
+ a.route('http://127.0.0.1:3000/',lambda r:r.fulfill(content_type='text/html',body=Path('index.html').read_text()))
  a.goto('http://127.0.0.1:3000/')
  print(a.title())
  a.screenshot(path='../Orbit.png')
  a.set_viewport_size({'width':360,'height':800})
  a.screenshot(path='../mobile.png',full_page=True)
  for i in range(8):
-  a.locator('nav button').nth(i).click()
+  a.click('#switcher');a.locator('nav button').nth(i).click()
   assert a.evaluate('document.documentElement.scrollWidth<=innerWidth'),i
- a.click('text=Formulas')
+ a.click('#switcher');a.click('nav button[data-name="Formulas"]')
  a.select_option('#library',index=2)
  a.fill('#titleInput','Area')
  a.fill('#formula','width * height')
  a.fill('#variables input:first-of-type >> nth=0','8')
  a.click('#editor .accent')
  a.reload()
- a.click('text=Formulas')
+ a.click('#switcher');a.click('nav button[data-name="Formulas"]')
  a.select_option('#library','Area')
  assert a.inner_text('#answer')=='= 8'
  with a.expect_download() as d:a.click('#share')
  a.set_input_files('#file',d.value.path())
  a.wait_for_selector('#notice:has-text("Imported")')
  assert a.inner_text('#answer')=='= 8'
- a.click('text=Calendar')
+ a.click('#switcher');a.click('nav button[data-name="Calendar"]')
  a.select_option('#month','July');a.locator('#days button').nth(26).click()
  a.fill('#yr','1990');a.press('#yr','Enter')
  assert a.inner_text('#weekday')=='Friday'
  a.click('#next')
  assert a.inner_text('#weekday')=='Saturday'
- a.click('text=Scientific')
+ a.click('#switcher');a.click('nav button[data-name="Scientific"]')
  for k in ['sin','3','0',')','=']:a.locator('#keys button').get_by_text(k,exact=True).click()
  assert a.input_value('#expr')=='0.5'
- a.click('text=Units');a.select_option('#category','Temperature');a.fill('#amount','100');assert '212' in a.inner_text('#result')
+ a.click('#switcher');a.click('nav button[data-name="Units"]');a.select_option('#category','Temperature');a.fill('#amount','100');assert '212' in a.inner_text('#result')
  assert '7 h 45' in a.inner_text('#elapsed')
  print('passed')
- a.click('text=Scientific')
+ a.click('#switcher');a.click('nav button[data-name="Scientific"]')
  a.click('text=DEG')
  a.fill('#expr','cos(π)')
  a.press('#expr','Enter')
  assert a.input_value('#expr')=='-1'
- a.click('text=Calendar')
+ a.click('#switcher');a.click('nav button[data-name="Calendar"]')
  box=a.locator('#dial').bounding_box()
  x,y=box['x'],box['y']
  a.mouse.move(x+130,y+10)
@@ -51,7 +53,7 @@ with sync_playwright() as p:
  a.mouse.move(x+245,y+130,steps=12)
  a.mouse.up()
  assert int(a.input_value('#yr'))>1991
- a.click('text=History')
+ a.click('#switcher');a.click('nav button[data-name="History"]')
  a.fill('#seriesName','Test')
  a.set_input_files('#csv',dict(name='test.csv',mimeType='text/csv',buffer=b'date,value\n2015-01-01,10\n2025-01-01,20'))
  a.click('#source .accent')
@@ -60,7 +62,7 @@ with sync_playwright() as p:
  a.click('#clip')
  assert 'Test' in a.input_value('#paper')
  a.reload()
- a.click('text=Notes')
+ a.click('#switcher');a.click('nav button[data-name="Notes"]')
  assert '100.00%' in a.input_value('#paper')
  with a.expect_download() as d:a.click('#backup')
  a.on('dialog',lambda dialog:dialog.accept())
@@ -68,10 +70,10 @@ with sync_playwright() as p:
  a.set_input_files('#notefile',d.value.path())
  a.wait_for_function("document.getElementById('paper').value.includes('Test')")
  print('Data comparison and notes passed')
- a.click('text=Calendar')
+ a.click('#switcher');a.click('nav button[data-name="Calendar"]')
  a.click('#dateNote')
  a.keyboard.type('First bloom')
- a.click('text=Calendar')
+ a.click('#switcher');a.click('nav button[data-name="Calendar"]')
  assert a.locator('#days button.marked').count()==1
  a.click('#dateNote')
  assert 'First bloom' in a.input_value('#paper')

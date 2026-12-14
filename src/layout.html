@@ -5,7 +5,7 @@
 <title>Orbit — Perpetual calculator</title>
 <style>/*CSS*/</style>
 <main>
-<header><b><svg width="41" height="41" viewBox="-20 -20 40 40" aria-hidden="true"><circle r="16" fill="none" stroke="currentColor" stroke-width="5"/><ellipse rx="22" ry="7" transform="rotate(-42)" stroke="var(--orange)" stroke-width="3" fill="none"/></svg>Orbit</b>
+<header><button id="switcher" popovertarget="tools" aria-label="Switch tool"><b><svg width="41" height="41" viewBox="-20 -20 40 40" aria-hidden="true"><circle r="16" fill="none" stroke="currentColor" stroke-width="5"/><ellipse rx="22" ry="7" transform="rotate(-42)" stroke="var(--orange)" stroke-width="3" fill="none"/></svg></b><span id="currentTool"></span><svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
 <div class="row">
 <button id="swatch" popovertarget="palette" aria-label="Palette"></button>
 <div popover id="palette">
@@ -15,9 +15,9 @@
 <div class="row"><button id="readTint">Import JSON</button><button id="writeTint">Export JSON</button></div>
 <input hidden type="file" id="tintFile" accept=".json">
 <div role="status" id="colorError"></div></div>
-<button id="theme" aria-label="Toggle dark mode" title="Light / dark" aria-pressed="false">◐</button>
-<button hidden id="pin" aria-pressed="false">Pin on top</button></div></header>
-<nav aria-label="Tools"><button>Calendar</button><button>Calculator</button><button>Scientific</button><button>Units</button><button>Time</button><button>Formulas</button><button>History</button><button>Notes</button></nav>
+<button id="theme" aria-label="Toggle dark mode" title="Light / dark" aria-pressed="false"><svg width="19" height="19" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="8" fill="none"/><path d="M10 2a8 8 0 0 1 0 16Z" fill="currentColor"/></svg></button>
+<button hidden id="pin" aria-label="Pin on top" title="Pin on top" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h12m-10 0v7l-3 4v1h14v-1l-3-4V3M12 15v7"/></svg></button></div></header>
+<nav popover id="tools" aria-label="Tools"><button>Calendar</button><button>Calculator</button><button>Scientific</button><button>Units</button><button>Time</button><button>Formulas</button><button>History</button><button>Notes</button></nav>
 <section id="cal">
 <div class="machine">
 <div class="dial" id="dial">

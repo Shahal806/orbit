@@ -24,8 +24,8 @@ with sync_playwright() as p:
  assert a.is_visible('#pin')
 
  for w in [340,450,900]:
-  a.set_viewport_size({'width':w,'height':700})
+  a.set_viewport_size({'width':w,'height':420 if w==340 else 790})
   for i in range(8):
-   a.locator('nav button').nth(i).click()
+   a.click('#switcher');a.locator('nav button').nth(i).click()
    assert a.evaluate('document.documentElement.scrollWidth<=innerWidth'),(w,i)
  print('Color and resize passed')

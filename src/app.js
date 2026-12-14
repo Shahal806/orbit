@@ -2,7 +2,45 @@ const $=id=>document.getElementById(id)
 function options(id,list){$(id).replaceChildren(...list.map(v=>new Option(v,v)))}
 const tabs=[...document.querySelectorAll('nav button')]
 const names=['cal','math','math','units','clock','custom','markets','notes']
+const glyphs=[
+ 'M4 5h16v16H4zM4 10h16M8 3v4m8-4v4M8 14h2m4 0h2m-8 3h2',
+ 'M5 3h14v18H5zM8 7h8M9 12h.1m6 0h.1M9 16h.1m6 0h.1',
+ 'M3 12h18M12 3v18M3 18Q7 3 12 12T21 6',
+ 'M2 9l7-7 13 13-7 7zM6 6l3 3m1 1 2-2m1 5 3-3m0 6 2-2',
+ 'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M12 6v6l4 2',
+ 'M3 20q4 2 5-4l2-10q1-4 5-3M5 10h8m1 3 7 7m-7 0 7-7',
+ 'M3 4v16h18M6 15l5-6 4 3 6-7',
+ 'M5 3h14v13l-5 5H5zM14 21v-5h5M8 8h8M8 12h5'
+]
+const tools=$('tools')
+tabs.forEach((b,i)=>{
+ b.dataset.name=b.textContent
+ b.innerHTML='<svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.7" fill="none"><path d="'+glyphs[i]+'"/></svg>'+b.dataset.name+'<kbd aria-hidden="true">Alt '+(i+1)+'</kbd>'
+})
+function placeTools(){
+ const rect=$('switcher').getBoundingClientRect()
+ tools.style.left=rect.left+'px'
+ tools.style.top=rect.bottom+6+'px'
+}
+tools.addEventListener('beforetoggle',placeTools)
+tools.addEventListener('toggle',()=>{if(tools.matches(':popover-open'))tools.querySelector('.on').focus()})
+window.addEventListener('resize',placeTools)
+tools.onkeydown=e=>{
+ if(!['ArrowDown','ArrowUp'].includes(e.key))return
+ e.preventDefault()
+ tabs[(tabs.indexOf(document.activeElement)+(e.key==='ArrowDown'?1:7))%8].focus()
+}
+document.addEventListener('keydown',e=>{
+ if(e.altKey&&!e.ctrlKey&&/^[1-8]$/.test(e.key)){
+  e.preventDefault()
+  tabs[Number(e.key)-1].click()
+ }
+})
 tabs.forEach((b,i)=>b.onclick=()=>{
+ $('currentTool').textContent=b.dataset.name
+ $('switcher').setAttribute('aria-label','Switch tool, '+b.dataset.name)
+ if(tools.matches(':popover-open'))tools.hidePopover()
+ window.scrollTo(0,0)
  tabs.forEach(t=>t.classList.toggle('on',t===b))
  names.forEach(n=>$(n).hidden=n!==names[i])
  if(i===1||i===2) keypad(i===2)

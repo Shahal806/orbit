@@ -99,3 +99,34 @@ footer{padding:9px}
 #colorError:not(:empty){margin-top:12px;font-size:14px}
 #days button[aria-pressed=true],.accent,#pin[aria-pressed=true]{color:var(--contrast)}
 #days button[aria-pressed=true],#swatch,.accent{outline:1px solid var(--ink)}
+main{overflow:clip}
+header{position:sticky;top:0;z-index:3;background:#e9e7dd;border-bottom:1px solid var(--line);padding:10px 16px}
+.dark header{background:#1b1d1b}
+header>.row{gap:10px}
+#switcher,#theme,#pin{background:transparent;border:none;box-shadow:none;display:flex;align-items:center;justify-content:center;height:40px}
+#theme,#pin{width:38px;padding:0}
+#swatch{margin:0 6px;width:23px;height:23px}
+#switcher{gap:10px;padding:0 6px;font-size:18px;letter-spacing:-.4px}
+#switcher b svg{width:32px;height:32px}
+#switcher:hover,#theme:hover,#pin:hover,#switcher:has(+ .row):active{background:#8882}
+#pin[aria-pressed=true]{background:var(--orange)}
+#tools{position:fixed;inset:auto;margin:0;width:min(286px,90vw);max-height:calc(100dvh - 76px);overflow:auto;padding:7px;background:var(--paper);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 40px #0003;color:var(--ink);display:none}
+#tools:popover-open{display:block}
+#tools button{width:100%;display:flex;align-items:center;gap:15px;padding:0 14px;height:48px;box-shadow:none;background:transparent;border:0;border-radius:8px;color:inherit;font-size:15px;text-align:left;font-weight:500}
+#tools button.on{background:color-mix(in srgb,var(--orange) 17%,var(--paper));font-weight:700;box-shadow:inset 3px 0 var(--orange)}
+#tools button:hover,#tools button:focus-visible{background:#8883}
+kbd{margin-left:auto;font:12px monospace;opacity:.72}
+@media(max-height:480px){#tools button{height:39px}}
+@media(max-width:385px){header{padding:9px 10px}#switcher{font-size:16px;gap:7px}header>.row{gap:6px}}
+#notes article,#math article{padding:clamp(16px,4vw,28px)}
+#notes select{margin:10px 0 14px}
+#paper{padding:16px 4px;border-block:1px solid var(--line);height:clamp(170px,calc(100dvh - 335px),620px);min-height:150px}
+#notes article>.row:last-of-type{flex-wrap:wrap;gap:10px}
+#keys{gap:10px}
+#keys button{padding:0;height:clamp(42px,7.6vh,64px)}
+@media(max-width:760px){
+ body,.dark body,main,.dark main{background:var(--paper)}
+ section:not(#cal) article{border:0;border-radius:0}
+ .dateActions{gap:12px}
+}
+@media(max-height:480px){#notes article{padding-block:10px}#paper{height:150px}#saved:empty{margin:8px 0}}
