@@ -26,3 +26,9 @@ For headless runs set `QT_QPA_PLATFORM=offscreen`. The smoke test uses an in-mem
 Run `python -m tools.package` on the matching x86-64 Linux or Windows host. It builds and checks the executable, then writes the archive to `releases/`. Keep the licenses and shared libraries with each executable. On Linux, run `python -m tools.build_deb` to make the Debian 13 package.
 
 To verify launch commands on Linux, use an isolated X display with xwininfo installed. Run `xvfb-run -a python tools/check_x11.py dist/linux/Orbit/Orbit` with QT_QPA_PLATFORM unset. The check starts and stops its own window in a temporary workspace.
+
+## Open a pull request
+
+Start a branch from the latest main. Describe the behavior that changes and give a short way to reproduce it. For a calculation, provide a worked example and its expected result. For an interface change, include a screenshot from a disposable workspace. Keep real notes, feed URLs, databases and generated bundles out of commits.
+
+Run the tests and smoke check above. State which operating systems you actually tested. The Desktop workflow checks Linux and Windows on pull requests and produces downloadable build artifacts. Review the checks before merging. For changes to the database, test an existing workspace copy and explain the rollback steps.

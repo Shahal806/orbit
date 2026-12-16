@@ -1,0 +1,26 @@
+name: Bug report
+description: Report an incorrect result, crash or desktop problem.
+body:
+  - type: markdown
+    attributes:
+      value: Use fictional inputs. Leave out notes, backups and private URLs. See SECURITY.md for sensitive reports.
+  - type: input
+    id: platform
+    attributes:
+      label: Orbit version, operating system and package
+      placeholder: Orbit 1.0.0rc1, Debian 13, portable
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps and input
+      description: Include the tool name and the smallest example that reproduces the issue.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What happened and what you expected
+    validations:
+      required: true
