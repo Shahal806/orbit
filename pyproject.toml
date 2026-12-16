@@ -1,0 +1,31 @@
+[tool.ruff]
+line-length = 104
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "B", "UP"]
+
+[tool.ruff.format]
+quote-style = "double"
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "orbit-desk"
+dynamic = ["version", "dependencies"]
+description = "A desktop calendar dial, notebook and calculator for personal histories"
+readme = "README.md"
+requires-python = ">=3.12,<3.14"
+license = "0BSD"
+
+[project.gui-scripts]
+orbit = "orbit.__main__:main"
+
+[tool.setuptools.dynamic]
+version = {attr = "orbit.__version__"}
+dependencies = {file = ["requirements.txt"]}
+
+[tool.setuptools.packages.find]
+include = ["orbit", "orbit.*"]

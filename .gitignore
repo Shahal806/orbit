@@ -1,6 +1,11 @@
+__pycache__/
+*.py[cod]
+.venv/
+*.spec
 dist/
 build/
-*.spec
-__pycache__/
-.venv/
+releases/
+.ruff_cache/
+*.sqlite3*
+*.log
 index.html

@@ -1,0 +1,6 @@
+{
+  "version": 1,
+  "name": "Average growth per year",
+  "expression": "(height - initial) / years",
+  "values": [294, 42, 10]
+}

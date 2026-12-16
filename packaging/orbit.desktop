@@ -1,0 +1,18 @@
+[Desktop Entry]
+Type=Application
+Name=Orbit
+Comment=Keep notes, dates and personal measurements together
+Exec=orbit-desk
+Icon=orbit
+Categories=Utility;Calculator;
+Terminal=false
+StartupWMClass=Orbit
+Actions=QuickNote;Calculator;
+
+[Desktop Action QuickNote]
+Name=New note
+Exec=orbit-desk --quick-note
+
+[Desktop Action Calculator]
+Name=Calculator
+Exec=orbit-desk --tool Calculator
