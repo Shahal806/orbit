@@ -6,6 +6,8 @@ A desktop calculator with a year wheel. Turn it to the same day in another year 
 
 The tree in the picture grew from 42 cm to 294 cm in ten years. The [three example files](examples/) reproduce this view. A new workspace starts empty.
 
+[Compact calendar](docs/shots/compact.png) · [Calculator](docs/shots/calculator.png) · [Desktop releases](https://github.com/Shahal806/orbit/releases)
+
 ## What you can do
 
 | Tool | Try this |

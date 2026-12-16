@@ -4,7 +4,7 @@
 
 The tool name at the upper left opens the switcher. The four controls on the right select an accent, switch light and dark, pin the window and open the application menu. Your desktop supplies the title bar and window buttons. Some Wayland compositors decide which windows may stay on top or request focus.
 
-Resize the window by its edges. In a wide window the calendar moves beside the dial. At shorter heights the scientific keypad rearranges its keys, and longer pages scroll vertically.
+Resize the window by its edges. Orbit remembers the normal window size when you quit. In a short window the dial becomes a horizontal scale. Click a graduation or slide the scale to select a year. Click the date to enter the year directly. In a wide window the calendar moves beside the dial. At shorter heights the scientific keypad rearranges its keys, and longer pages scroll vertically.
 
 | Action | Keys |
 | --- | --- |
@@ -86,7 +86,7 @@ Export one note as plain text, or all active notes as a version 1 JSON file. A n
 
 ## Calculator and Scientific
 
-Type an expression or use the keys. Enter or = evaluates it. Escape clears the entry. Calculator and Scientific share the expression and a tape of the last 100 evaluations. In the tape choose **Edit** for the expression or **Result** for its value. **Clear** removes the tape after confirmation.
+Type an expression or use the keys. Enter or = evaluates it. Click the expression beside the result to edit it again. Escape clears the entry. Calculator and Scientific share the expression and a tape of the last 100 evaluations. In the tape choose **Edit** for the expression or **Result** for its value. **Clear** removes the tape after confirmation.
 
 - Use `+`, `-`, `*`, `/`, `^`, parentheses, factorial `!` and postfix percent `%`. For example, `200 * 15%` is 30 and `200 + 15%` is 200.15. Multiplication needs an explicit sign.
 - Constants are `pi`, `π` and `e`. Functions are `sqrt`, `abs`, `log` (base 10), `ln`, `exp`, `floor`, `ceil`, `sin`, `cos`, `tan`, `asin`, `acos` and `atan`. Switch between degrees and radians in Scientific.

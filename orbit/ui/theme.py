@@ -106,7 +106,7 @@ class Theme:
         return f"""
         QWidget {{ color:{self.ink}; selection-background-color:{self.accent}; selection-color:{self.on_accent}; }}
         QDialog, QWidget#page, QWidget#header, QScrollArea, QWidget#blank {{ background:{self.paper}; }}
-        QWidget#instrument {{background:{self.shell};}}
+        QWidget#instrument {{background:qradialgradient(cx:0.46,cy:0.24,radius:0.91,fx:0.46,fy:0.24,stop:0 #353d39,stop:1 #121716);}}
         QWidget#header {{border-bottom:1px solid {self.line};}}
         QFrame#separator {{background:{self.line};border:0;}}
         QLabel {{background:transparent; border:none;}}
@@ -128,6 +128,14 @@ class Theme:
         QLineEdit,QAbstractSpinBox,QComboBox,QPlainTextEdit,QListWidget {{
             border:1px solid {self.line};border-radius:9px;padding:6px 9px;background:{self.surface};
         }}
+        QPushButton[keypad="digit"] {{border:1px solid {self.line}; border-bottom:3px solid {self.line};border-radius:11px;padding:0;}}
+        QPushButton[keypad="digit"]:pressed {{border-bottom:1px solid {self.edge};background:{self.hover};}}
+        QPushButton[keypad="digit"]:focus {{border-color:{self.edge};}}
+        QPushButton#soft[keypad="operator"] {{background:{self.soft};color:{legible(self.accent, self.soft)};padding:0;font-weight:600;}}
+        QPushButton#soft[keypad="operator"]:hover {{background:{mix(self.raised, self.accent, 0.28)};}}
+        QPushButton#previous, QPushButton#previous:disabled {{text-align:right;color:{self.muted};background:transparent;padding:0;border:0;font-size:13px;}}
+        QPushButton#previous:enabled {{color:{self.accent_ink};}}
+        QPushButton#previous:hover:enabled,QPushButton#previous:focus {{background:{self.hover};}}
         QLineEdit:focus,QComboBox:focus,QAbstractSpinBox:focus,QPlainTextEdit:focus,QListWidget:focus {{border-color:{self.edge};}}
         QComboBox {{padding-right:22px;}}
         QComboBox::drop-down {{width:24px;border:none;}}

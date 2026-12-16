@@ -1,6 +1,13 @@
-# Orbit 1.0.0 · Release candidate 1
+# Orbit 1.0.0 · Release candidate 2
 
 The year dial connects calendar dates to personal measurements and notes. Choose a date, record a result, then turn the wheel to compare it with another year. The example files recreate a decade of growth for one pear tree.
+
+## Changes since the first candidate
+
+- Short windows display a horizontal year scale with the same date and anniversary markers as the full wheel.
+- The window remembers its normal size. The compact calendar fits six weeks at 340 × 420 with no history pinned.
+- Clicking a completed expression reopens it for editing. Digits and operators have distinct key shapes and contrast.
+- The full dial marks the selected month on its inner ring. Year changes settle into place without delaying the calculation.
 
 ## Downloads
 

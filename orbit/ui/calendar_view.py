@@ -73,7 +73,7 @@ class Cell(QAbstractButton):
             p.setPen(QPen(QColor(t.on_accent if selected else t.ink), 1, Qt.DotLine))
             p.drawEllipse(QPointF(), r - 2, r - 2)
         p.setPen(QColor(t.on_accent if selected else t.muted if self.day.weekday() > 4 else t.ink))
-        p.setFont(font(15, 600 if selected or today else 500))
+        p.setFont(font(13 if self.height() < 27 else 15, 600 if selected or today else 500))
         p.drawText(QRectF(-16, -13 if self.marked else -12, 32, 24), Qt.AlignCenter, str(self.day.day))
         if self.marked:
             p.setPen(Qt.NoPen)
@@ -135,7 +135,8 @@ class CalendarPage(Page):
         self.detail = label("", "muted")
         self.detail.setAlignment(Qt.AlignRight | Qt.AlignVCenter)
         left = box(spacing=4)
-        left.addWidget(label("COMPARE WITH", "caption"))
+        self.compare_caption = label("COMPARE WITH", "caption")
+        left.addWidget(self.compare_caption)
         left.addWidget(self.compare)
         left.setStretch(1, 1)
         right = box(spacing=4)
@@ -163,7 +164,27 @@ class CalendarPage(Page):
             self.layout_box.setDirection(QBoxLayout.LeftToRight if wide else QBoxLayout.TopToBottom)
             self.layout_box.setStretch(0, 1 if wide else 0)
             self.layout_box.setStretch(1, 1)
-        if wide:
+        # Reserve room for six weeks even when the selected month has five.
+        # The history strip occupies 58px plus the normal 7px panel gap.
+        available = self.host.height() - self.host.header.height()
+        reserve = 402 + (65 if self.reading.trace else 0)
+        dial_room = available - reserve
+        compact = not wide and dial_room < 228
+        tight = available < reserve + (0 if wide else 86)
+        self.compare_caption.setVisible(not tight)
+        self.detail.setVisible(not tight)
+        panel = self.sheet.layout()
+        panel.setContentsMargins(*((12, 2, 12, 4) if tight else (17, 9, 17, 14)))
+        panel.setSpacing(1 if tight else 7)
+        for cell in self.cells:
+            cell.setMinimumHeight(23 if tight else 30)
+        for action in (self.trace, self.note):
+            action.setMinimumHeight(31 if tight else 38)
+        self.dial.compact = compact
+        self.dial.setMinimumHeight(64 if compact else 210)
+        if compact:
+            self.machine.setFixedHeight(77 if tight else 86)
+        elif wide:
             self.machine.setMinimumHeight(310)
             self.machine.setMaximumHeight(16777215)
         else:
@@ -172,6 +193,7 @@ class CalendarPage(Page):
                     228,
                     min(
                         332,
+                        dial_room,
                         int(self.host.height() * 0.385) - (53 if self.reading.trace else 0),
                         self.width() - 12,
                     ),

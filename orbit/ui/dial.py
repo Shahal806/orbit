@@ -4,7 +4,7 @@ import calendar
 from datetime import date
 from math import atan2, cos, hypot, pi, sin
 
-from PySide6.QtCore import QPointF, QRectF, QSize, Qt, Signal
+from PySide6.QtCore import QEasingCurve, QPointF, QRectF, QSize, Qt, QVariantAnimation, Signal
 from PySide6.QtGui import QColor, QLinearGradient, QPainter, QPen, QPolygonF, QRadialGradient
 from PySide6.QtWidgets import QInputDialog, QSizePolicy, QWidget
 
@@ -20,6 +20,11 @@ class YearDial(QWidget):
         self.host = host
         self.drag = None
         self.rotation = 0
+        self.compact = False
+        self.sliding = None
+        self.motion = QVariantAnimation(self)
+        self.motion.setEasingCurve(QEasingCurve.OutCubic)
+        self.motion.valueChanged.connect(self.animate)
         self.wheel_steps = 0
         self.anniversaries = set()
         self.setAccessibleName("Year dial")
@@ -41,10 +46,24 @@ class YearDial(QWidget):
     def scale(self):
         return min(self.width(), self.height()) / 312
 
+    def animate(self, value):
+        self.rotation = value
+        self.update()
+
+    def settle(self, offset):
+        self.motion.stop()
+        self.motion.setDuration(150 if abs(offset) < 2 else 235)
+        self.motion.setStartValue(float(offset))
+        self.motion.setEndValue(0.0)
+        self.motion.start()
+
     def set_year(self, year):
         year = max(FIRST.year, min(LAST.year, year))
         if year != self.day.year:
+            delta = year - self.day.year
             self.picked.emit(year)
+            if self.drag is None and self.sliding is None:
+                self.settle(max(-10, min(10, self.rotation - delta)))
         self.update()
 
     def edit(self):
@@ -86,6 +105,15 @@ class YearDial(QWidget):
     def mousePressEvent(self, e):
         if e.button() != Qt.LeftButton:
             return
+        self.motion.stop()
+        self.rotation = 0
+        if self.compact:
+            if e.position().y() < 38:
+                self.edit()
+            else:
+                self.sliding = (e.position().x(), self.day.year)
+                self.setCursor(Qt.ClosedHandCursor)
+            return
         x, y, r = self.normalized(e)
         if 98 < r <= 151:
             self.drag = atan2(y, x)
@@ -99,6 +127,15 @@ class YearDial(QWidget):
             self.edit()
 
     def mouseMoveEvent(self, e):
+        if self.sliding:
+            start, year = self.sliding
+            movement = (start - e.position().x()) / 24
+            self.rotation = movement - round(movement)
+            self.set_year(year + round(movement))
+            return
+        if self.compact:
+            self.setCursor(Qt.OpenHandCursor if e.position().y() > 38 else Qt.PointingHandCursor)
+            return
         x, y, r = self.normalized(e)
         if self.drag is None:
             self.setCursor(
@@ -122,22 +159,69 @@ class YearDial(QWidget):
         self.set_year(self.day.year + snapped)
 
     def mouseReleaseEvent(self, e):
+        if self.sliding:
+            start, year = self.sliding
+            self.sliding = None
+            if abs(start - e.position().x()) < 4:
+                self.set_year(year + round((start - self.width() / 2) / 24))
+            else:
+                self.settle(self.rotation)
+            self.setCursor(Qt.OpenHandCursor)
+            return
         if self.drag is None:
             return
         if self.travel < 0.45:
             offset = round(((-self.first_angle - pi / 2) * 30 / pi + 30) % 60 - 30)
             self.set_year(self.day.year + offset)
         self.drag = None
-        self.rotation = 0
+        self.settle(self.rotation)
         self.setCursor(Qt.OpenHandCursor)
         self.update()
+
+    def strip(self, p, t):
+        w = self.width()
+        p.setPen(QColor("#fafbf5"))
+        p.setFont(font(18, 600))
+        p.drawText(QRectF(0, 0, w, 34), Qt.AlignCenter, self.day.strftime("%a   %d %b   %Y"))
+        p.setFont(font(11, 500, True))
+        for i in range(-18, 19):
+            y = self.day.year + i
+            if not FIRST.year <= y <= LAST.year:
+                continue
+            x = w / 2 + 24 * (i - self.rotation)
+            major = y % 5 == 0
+            p.setPen(QPen(QColor("#cdd4cd" if major else "#888e89"), 1))
+            p.drawLine(QPointF(x, 39), QPointF(x, 50 if major else 45))
+            if major:
+                p.drawText(QRectF(x - 25, 51, 50, 18), Qt.AlignCenter, str(y))
+            if y in self.anniversaries:
+                p.setPen(QPen(QColor(t.dial), 4, Qt.SolidLine, Qt.RoundCap))
+                p.drawPoint(QPointF(x, 36))
+        p.setPen(QPen(QColor(t.dial), 3))
+        p.drawLine(QPointF(w / 2, 32), QPointF(w / 2, 50))
 
     def paintEvent(self, e):
         day = self.day
         t = self.host.theme
         p = QPainter(self)
         p.setRenderHint(QPainter.Antialiasing)
+        if self.compact:
+            self.strip(p, t)
+            p.end()
+            return
         p.translate(self.width() / 2, self.height() / 2)
+        # Fixed datum lines around the rotating brass-scale dial.
+        reach = self.width() / 2
+        for side in (-1, 1):
+            p.save()
+            p.scale(side, 1)
+            u = self.height() / 2
+            for k in range(-8, 9):
+                y = k * u / 10
+                p.setPen(QPen(QColor("#616b67" if k == 0 else "#39403e"), 1))
+                p.drawLine(QPointF(14, y), QPointF(25 if k % 4 == 0 else 18, y))
+            p.drawLine(QPointF(14, 0), QPointF(reach - 12, 0))
+            p.restore()
         p.scale(self.scale(), self.scale())
 
         def disc(radius, brush, pen=None):
@@ -158,6 +242,8 @@ class YearDial(QWidget):
         edge = QLinearGradient(0, -150, 0, 150)
         edge.setColorAt(0, QColor("#85847d" if not t.dark else "#090b0a"))
         edge.setColorAt(1, QColor("#fffef9" if not t.dark else "#575c5a"))
+        for radius in [151, 155, 159]:
+            disc(radius, Qt.NoBrush, QPen(QColor("#39403e"), 0.8))
         disc(150, edge)
         if self.hasFocus():
             disc(152, Qt.NoBrush, QPen(QColor(t.edge), 2))
@@ -167,6 +253,11 @@ class YearDial(QWidget):
         outer.setColorAt(1, QColor("#171a1a"))
         disc(146, outer, QPen(QColor("#101312"), 1.5))
         disc(143, Qt.NoBrush, QPen(QColor("#525652"), 0.7))
+        for n in range(120):
+            p.save()
+            p.rotate(n * 3)
+            tick(148, 145, "#191e1b", 1.15)
+            p.restore()
         for offset in range(-30, 30):
             year = day.year + offset
             p.save()
@@ -204,7 +295,17 @@ class YearDial(QWidget):
         face.setColorAt(0, QColor("#353a38"))
         face.setColorAt(1, QColor("#1c201f"))
         disc(96, face, QPen(QColor("#454a48"), 1))
-        write((-84, -67, 168, 23), day.strftime("%d %b").upper(), 14, "#c4cac3", 500, True)
+        for i in range(12):
+            p.save()
+            p.rotate(i * 30)
+            tick(
+                94,
+                88 if i == day.month - 1 else 91,
+                t.dial if i == day.month - 1 else "#686e69",
+                2.6 if i == day.month - 1 else 1,
+            )
+            p.restore()
+        write((-84, -67, 168, 23), day.strftime("%d %b").upper(), 15, "#c4cac3", 500, True)
         weekday = calendar.day_name[day.weekday()]
         write((-96, -44, 192, 45), weekday, 27 if len(weekday) > 8 else 30, "#fafbf5", 600)
         write((-53, 6, 106, 43), str(day.year), 32, t.dial, 600, True)
