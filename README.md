@@ -25,7 +25,7 @@ Orbit uses native Qt widgets on Linux and Windows. It opens in a resizable windo
 | Package | To open |
 | --- | --- |
 | Linux x86-64, glibc 2.39 or later | Extract the `.tar.xz` archive and run `Orbit/Orbit`. |
-| Debian 13 | Run `sudo apt install ./orbit-desk_1.0.0~rc1_all.deb` in the download folder. Open Orbit from the applications menu. |
+| Debian 13 | Run `sudo apt install ./orbit-desk_*_all.deb` in the download folder. Open Orbit from the applications menu. |
 | Windows x64 | Extract the entire ZIP, then launch `Orbit\Orbit.exe`. The executable is unsigned. |
 
 Keep the portable executable next to its `_internal` folder. The [release notes](docs/RELEASE.md) cover platform checks and known limits.
