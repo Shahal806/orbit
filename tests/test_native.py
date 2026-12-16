@@ -350,3 +350,12 @@ class Native(WindowTest):
         c.solve()
         self.click(c.last)
         self.assertEqual(c.expr.text(), "91*3")
+
+    def test_calendar_mid_height_transitions(self):
+        w = self.window
+        w.calendar.select(date(2026, 8, 31))
+        for height in (504, 505, 520, 619, 620, 640, 670, 680, 700, 730, 760):
+            w.resize(448, height)
+            self.wait()
+            with self.subTest(height=height):
+                self.assertEqual(w.views[w.calendar].verticalScrollBar().maximum(), 0)

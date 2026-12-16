@@ -164,8 +164,13 @@ class CalendarPage(Page):
             self.layout_box.setDirection(QBoxLayout.LeftToRight if wide else QBoxLayout.TopToBottom)
             self.layout_box.setStretch(0, 1 if wide else 0)
             self.layout_box.setStretch(1, 1)
-        compact = not wide and self.host.height() < (680 if self.reading.trace else 620)
-        tight = self.host.height() < (558 if self.reading.trace else 505)
+        # Reserve room for six weeks even when the selected month has five.
+        # The history strip occupies 58px plus the normal 7px panel gap.
+        available = self.host.height() - self.host.header.height()
+        reserve = 402 + (65 if self.reading.trace else 0)
+        dial_room = available - reserve
+        compact = not wide and dial_room < 228
+        tight = available < reserve + (0 if wide else 86)
         self.compare_caption.setVisible(not tight)
         self.detail.setVisible(not tight)
         panel = self.sheet.layout()
@@ -188,6 +193,7 @@ class CalendarPage(Page):
                     228,
                     min(
                         332,
+                        dial_room,
                         int(self.host.height() * 0.385) - (53 if self.reading.trace else 0),
                         self.width() - 12,
                     ),
