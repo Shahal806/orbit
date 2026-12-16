@@ -51,6 +51,13 @@ def run():
         return p
 
     wheel = grab("calendar")
+    w.resize(360, 535)
+    grab("compact")
+    w.resize(428, 760)
+    w.show_tool(1)
+    w.calculator.expr.setText("(294 − 42) ÷ 10")
+    w.calculator.solve()
+    grab("calculator")
     w.show_tool(6)
     w.history.range(120)
     w.toggle_dark()

@@ -169,7 +169,7 @@ class Native(WindowTest):
         w = self.window
         for size in [(340, 420), (448, 760), (940, 660)]:
             w.resize(*size)
-            for i in range(8):
+            for i in range(len(w.pages)):
                 w.show_tool(i)
                 self.wait()
                 scroll = w.views[w.pages[i]]
@@ -311,3 +311,42 @@ class Native(WindowTest):
             self.assertEqual(w.calculator.expr.text(), "1+1")
             self.assertTrue(w.calculator.keys["sin"].isVisible())
             self.assertEqual(w.views[w.calculator].verticalScrollBar().maximum(), 0)
+
+    def test_compact_year_scale(self):
+        w = self.window
+        w.resize(360, 480)
+        self.wait()
+        dial = w.calendar.dial
+        self.assertLess(dial.height(), 100)
+        self.click(dial, QPoint(dial.width() // 2 + 48, dial.height() - 15))
+        self.assertEqual(w.cursor.day.year, 2042)
+        QTest.keyClick(dial, Qt.Key_PageDown)
+        self.assertEqual(w.cursor.day.year, 2032)
+        self.assertEqual(dial.motion.state(), dial.motion.State.Running)
+        w.resize(448, 760)
+        self.wait()
+        self.assertGreater(dial.height(), 200)
+
+    def test_window_remembers_normal_size(self):
+        w = self.window
+        w.resize(381, 529)
+        w.close()
+        another = type(w)(self.store)
+        self.assertEqual(another.size().toTuple(), (381, 529))
+        another.close()
+
+    def test_compact_six_week_month(self):
+        w = self.window
+        w.resize(340, 420)
+        w.calendar.select(date(2026, 8, 31))
+        self.wait()
+        self.assertEqual(w.views[w.calendar].verticalScrollBar().maximum(), 0)
+
+    def test_reopen_expression_from_readout(self):
+        w = self.window
+        w.show_tool(1)
+        c = w.calculator
+        self.type_text(c.expr, "91*3")
+        c.solve()
+        self.click(c.last)
+        self.assertEqual(c.expr.text(), "91*3")

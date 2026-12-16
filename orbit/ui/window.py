@@ -107,7 +107,8 @@ class Window(QWidget):
         self.setObjectName("window")
         self.setMinimumSize(340, 420)
         area = QApplication.primaryScreen().availableGeometry()
-        self.resize(min(448, area.width()), min(760, area.height() - 56))
+        width, height = store.get("window_size", [448, 760])
+        self.resize(min(width, area.width()), min(height, area.height() - 56))
         layout = box(self, 0, 0)
         self.header = QWidget()
         self.header.setObjectName("header")
@@ -167,6 +168,11 @@ class Window(QWidget):
         self.show_tool(0)
         if store.get("pinned", False):
             self.pin.setChecked(True)
+
+    def resizeEvent(self, event):
+        super().resizeEvent(event)
+        if hasattr(self, "calendar"):
+            self.calendar.adapt()
 
     def shortcut(self, key, fn):
         command = QShortcut(QKeySequence(key), self)
@@ -307,4 +313,6 @@ class Window(QWidget):
         self.history.stop()
         self.notes.flush()
         self.store.set("anchor", str(self.anchor))
+        if not self.isMaximized() and not self.isFullScreen() and not self.isMinimized():
+            self.store.set("window_size", [self.width(), self.height()])
         e.accept()

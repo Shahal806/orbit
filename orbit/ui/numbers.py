@@ -10,6 +10,7 @@ from PySide6.QtWidgets import (
     QLineEdit,
     QListWidget,
     QListWidgetItem,
+    QPushButton,
     QSizePolicy,
     QSpinBox,
     QTimeEdit,
@@ -80,10 +81,12 @@ class Calculator(Page):
         self.expr.textChanged.connect(lambda: setattr(self.expr, "done", False))
         self.expr.returnPressed.connect(self.solve)
         self.expr.textEdited.connect(self.preview)
-        self.last = label("", "muted")
+        self.last = QPushButton()
+        self.last.setObjectName("previous")
+        self.last.setAccessibleName("Edit previous expression")
+        self.last.clicked.connect(self.revisit)
         self.last.setSizePolicy(QSizePolicy.Ignored, QSizePolicy.Preferred)
-        self.last.setAlignment(Qt.AlignRight | Qt.AlignVCenter)
-        self.last.setTextInteractionFlags(Qt.TextSelectableByMouse)
+        self.last.setEnabled(False)
         self.layout_box.addWidget(self.expr)
         bar = row(
             IconButton("tape", "Calculation history", self.show_tape),
@@ -111,7 +114,7 @@ class Calculator(Page):
             b.setFocusPolicy(Qt.TabFocus)
             b.setFont(font(17 if i < 16 else 21))
             b.setSizePolicy(QSizePolicy.Ignored, QSizePolicy.Expanding)
-            b.setMaximumHeight(75)
+            b.setMaximumHeight(104)
             b.setAccessibleName(
                 {"mode": "Angle unit", "⌫": "Backspace", "AC": "Clear", "sqrt": "Square root"}.get(
                     key, key
@@ -119,6 +122,14 @@ class Calculator(Page):
             )
             if i < 12:
                 b.hide()
+            b.setProperty(
+                "keypad",
+                "operator"
+                if key in ("÷", "×", "−", "+")
+                else "digit"
+                if key.isdigit() or key == "."
+                else "function",
+            )
             self.keys[key] = b
             self.grid.addWidget(b, i // 4, i % 4)
         for key in ("abs", "exp", "!", "x²"):
@@ -177,12 +188,20 @@ class Calculator(Page):
         self.adapt()
         self.expr.setFocus()
 
+    def revisit(self):
+        if self.source:
+            self.expr.setText(self.source)
+            self.expr.setFocus()
+            self.preview()
+
     def preview(self):
+        self.last.setEnabled(False)
+        self.last.setToolTip("")
         self.source = None
         try:
             self.last.setText("=  " + display(evaluate(self.expr.text(), degrees=self.degrees)))
         except MathError:
-            self.last.clear()
+            self.last.setText("")
 
     def press(self, k):
         self.expr.setFocus()
@@ -224,6 +243,7 @@ class Calculator(Page):
         self.expr.setText(display(val))
         self.last.setText(source + "  =")
         self.last.setToolTip(source)
+        self.last.setEnabled(True)
         self.source = source
         self.expr.done = True
 
