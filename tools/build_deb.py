@@ -17,6 +17,7 @@ def build():
     package = OUT / f"orbit-desk_{VERSION}_all.deb"
     with tempfile.TemporaryDirectory() as tmp:
         base = Path(tmp)
+        base.chmod(0o755)
         files = base / "usr/share/orbit-desk"
         docs = base / "usr/share/doc/orbit-desk"
         icon = base / "usr/share/icons/hicolor/512x512/apps/orbit.png"
