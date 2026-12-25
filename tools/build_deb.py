@@ -39,7 +39,7 @@ def build():
         control.write_text(f"""Package: orbit-desk
 Version: {VERSION}
 Architecture: all
-Maintainer: Orbit contributors <174179467+Shahal806@users.noreply.github.com>
+Maintainer: Shahal806 <174179467+Shahal806@users.noreply.github.com>
 Section: utils
 Priority: optional
 Depends: python3 (>= 3.12), python3-pyside6.qtcore (>= 6.8), python3-pyside6.qtgui, python3-pyside6.qtwidgets, python3-pyside6.qtnetwork, python3-pyside6.qtsvg, qt6-qpa-plugins
