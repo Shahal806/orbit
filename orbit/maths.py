@@ -91,6 +91,8 @@ def function(name, x, degrees):
     if name == "exp":
         return x.exp()
     if name in {"asin", "acos", "atan"}:
+        if name != "atan" and not -1 <= x <= 1:
+            raise MathError("Outside the function domain.")
         v = getattr(math, name)(float(x))
         return D(str(math.degrees(v) if degrees else v))
     if abs(x) > D("1e14"):
