@@ -69,6 +69,15 @@ class CalendarTests(unittest.TestCase):
 
 
 class CalculatorTests(unittest.TestCase):
+    def test_inverse_trig_checks_decimal_domain_before_rounding(self):
+        for name in ("asin", "acos"):
+            for value in ("1.00000000000000001", "-1.00000000000000001"):
+                with self.subTest(name=name, value=value), self.assertRaises(MathError):
+                    evaluate(f"{name}({value})")
+        self.assertEqual(evaluate("asin(-1)"), -90)
+        self.assertEqual(evaluate("acos(1)"), 0)
+        self.assertGreater(evaluate("atan(2)"), 0)
+
     def test_precedence(self):
         for text, v in [
             ("1+2×3", 7),
